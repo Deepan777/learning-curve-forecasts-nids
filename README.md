@@ -2,7 +2,7 @@
 
 Code, protocols, per-fit records and result files for the article
 
-> P. Deepanramkumar, A. Helen Sharmila and Joshitha N.
+> Joshitha N, P. Deepanramkumar and A. Helen Sharmila.
 > **Learning-curve forecasts underestimate the labelling needs of network intrusion detectors facing unseen attack variants**.
 > Manuscript submitted to *Scientific Reports* (2026).
 

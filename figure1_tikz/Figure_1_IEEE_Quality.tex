@@ -1,0 +1,210 @@
+% Figure 1. Native TikZ source, compiled with Tectonic (XeTeX engine). Forecast-time information above, retrospective validation below.
+\documentclass[border=0pt]{standalone}
+\usepackage{xcolor}
+\usepackage{fontspec}
+\setsansfont{DejaVuSans.ttf}[BoldFont=DejaVuSans-Bold.ttf,ItalicFont=DejaVuSans-Oblique.ttf,BoldItalicFont=DejaVuSans-BoldOblique.ttf]
+\usepackage{tikz}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\sffamily
+\begin{tikzpicture}
+% ---------------------------------------------------------------------------------------------------------------
+% Figure 1: colours, line styles, symbols and technical icons (TikZ primitives only). Final size 180 mm wide; lettering
+% 7.5 pt DejaVu Sans and DejaVu Sans Oblique, the fonts of Figures 2-6; strokes 1 pt. Every icon is centred on (0,0),
+% with its flow axis at y = 0, so that arrows meet it on the row's centre line.
+% ---------------------------------------------------------------------------------------------------------------
+\definecolor{fInk}{HTML}{22262B}    % charcoal: structure, text, labelled source data
+\definecolor{fMid}{HTML}{6E7680}    % axes and secondary strokes
+\definecolor{fRule}{HTML}{C3C8CE}   % table rules inside record icons
+\definecolor{fTint}{HTML}{E2E5E8}   % neutral fill
+\definecolor{fBand}{HTML}{F3F4F5}   % retrospective band
+\definecolor{fBlue}{HTML}{1B5E9E}   % single accent: target-domain quantities
+\definecolor{fBlueL}{HTML}{D3E3F1}
+\newcommand{\ftxt}{\fontsize{7.5}{8.9}\selectfont\sffamily}
+\newcommand{\fsub}{\fontsize{6}{7}\selectfont}
+\newcommand{\nh}{\textit{n̂}}                                % forecast
+\newcommand{\nst}{\textit{n}\raisebox{.42ex}{\fsub ∗}}      % realised requirement
+\newcommand{\sy}[1]{\textit{#1}}
+\tikzset{
+  >={Latex[length=1.9mm,width=1.4mm]},
+  ic/.style={line width=1pt, line cap=round, line join=round},
+  flowS/.style={line width=1pt, ->, fInk},
+  flowT/.style={line width=1pt, ->, fBlue},
+  flowV/.style={line width=1pt, ->, fInk, dash pattern=on 3.4pt off 2.2pt},
+  lineV/.style={line width=1pt, fInk, dash pattern=on 3.4pt off 2.2pt},
+  flowC/.style={line width=1pt, ->, fMid, dash pattern=on 0.9pt off 2pt, line cap=round},
+  lbl/.style={font=\ftxt, align=center, text=fInk, inner sep=0pt, anchor=north},
+  head/.style={font=\ftxt\bfseries, text=fInk, inner sep=0pt, anchor=west},
+  time/.style={font=\ftxt, text=fMid, inner sep=0pt, anchor=east},
+  note/.style={font=\ftxt, text=fMid, inner sep=0pt, anchor=west},
+  sym/.style={font=\ftxt, inner sep=0.5pt},
+  % ------------------------------------------------------------- flow table; last column holds the class label
+  pics/records/.style={code={  % #1: 1 = labelled source, 2 = unlabelled target, 3 = target with ground truth
+    \ifnum#1=1 \colorlet{rc}{fInk}\else \colorlet{rc}{fBlue}\fi
+    \foreach \x in {-0.46,-0.14,0.18}{\draw[ic,fRule] (\x,-0.50) -- (\x,0.50);}
+    \foreach \y in {-0.25,0,0.25}{\draw[ic,rc] (-0.78,\y) -- (0.78,\y);}
+    \ifnum#1=2 \fill[fBlueL] (0.46,-0.50) rectangle (0.78,0.50); \fi
+    \draw[ic,rc] (-0.78,-0.50) rectangle (0.78,0.50);
+    \draw[ic,rc] (0.46,-0.50) -- (0.46,0.50);
+    \ifnum#1=2
+      \node[sym,text=fBlue,fill=fBlueL,inner sep=1pt] at (0.62,0) {?};
+    \else
+      \foreach \y/\c in {0.375/1,0.125/0,-0.125/1,-0.375/0}{
+        \ifnum\c=1 \fill[rc] (0.62-0.06,\y-0.06) rectangle ++(0.12,0.12);
+        \else \draw[line width=0.8pt,rc] (0.62-0.055,\y-0.055) rectangle ++(0.11,0.11); \fi}
+    \fi
+  }},
+  % ------------------------------------------------------------- pilot learning curve with extrapolation
+  pics/pilotcurve/.style={code={
+    \fill[fTint] (-1.02,-0.60) rectangle (-0.30,0.66);
+    \draw[ic,fMid] (-1.02,0.66) -- (-1.02,-0.60) -- (1.04,-0.60);
+    \draw[ic,fMid,dash pattern=on 0.1pt off 2.2pt] (-1.02,-0.26) -- (1.04,-0.26);
+    \node[sym,anchor=east,text=fInk] at (-1.07,-0.26) {\sy{ε}};
+    \draw[ic,fInk,domain=-0.94:-0.32,samples=30] plot (\x,{-0.52+1.12*exp(-1.25*(\x+1))});
+    \draw[ic,fInk,dash pattern=on 2.6pt off 1.8pt,domain=-0.32:1.00,samples=40] plot (\x,{-0.52+1.12*exp(-1.25*(\x+1))});
+    \foreach \x in {-0.92,-0.72,-0.52,-0.32}{\fill[fInk] (\x,{-0.52+1.12*exp(-1.25*(\x+1))}) circle (0.055);}
+    \draw[ic,fInk] (0.17,-0.26) -- (0.17,-0.60);
+    \node[sym,anchor=north,text=fInk] at (0.17,-0.64) {\nh};
+    \node[sym,anchor=west,text=fMid] at (1.08,-0.60) {\sy{n}};
+  }},
+  % ------------------------------------------------------------- forecast of the label requirement
+  pics/requirement/.style={code={
+    \draw[ic,fMid] (-0.92,0) -- (0.92,0);
+    \foreach \x in {-0.92,-0.46,0,0.46,0.92}{\draw[ic,fMid] (\x,0) -- (\x,-0.10);}
+    \filldraw[ic,draw=fInk,fill=white] (0.17,0) circle (0.17);
+    \fill[fInk] (0.17,0) circle (0.055);
+    \node[sym,anchor=south,text=fInk] at (0.17,0.20) {\nh};
+  }},
+  % ------------------------------------------------------------- two distributions
+  pics/densities/.style={code={
+    \fill[fTint,domain=-1.0:0.55,samples=50] (-1.0,-0.48) -- plot (\x,{-0.48+1.02*exp(-((\x+0.26)^2)/0.085)}) -- (0.55,-0.48) -- cycle;
+    \fill[fBlueL,opacity=0.85,domain=-0.45:1.0,samples=50] (-0.45,-0.48) -- plot (\x,{-0.48+0.78*exp(-((\x-0.36)^2)/0.115)}) -- (1.0,-0.48) -- cycle;
+    \draw[ic,fInk,domain=-1.0:0.55,samples=50] plot (\x,{-0.48+1.02*exp(-((\x+0.26)^2)/0.085)});
+    \draw[ic,fBlue,domain=-0.45:1.0,samples=50] plot (\x,{-0.48+0.78*exp(-((\x-0.36)^2)/0.115)});
+    \draw[ic,fMid] (-1.02,-0.48) -- (1.04,-0.48);
+    \node[sym,anchor=east,text=fInk] at (-0.50,0.34) {Source};
+    \node[sym,anchor=west,text=fBlue] at (0.42,0.42) {Target};
+  }},
+  % ------------------------------------------------------------- reliability score against a threshold
+  pics/score/.style={code={
+    \fill[fBlueL] (-0.92,-0.08) rectangle (0.22,0.08);
+    \fill[fTint] (0.22,-0.08) rectangle (0.92,0.08);
+    \draw[ic,fMid] (-0.92,-0.08) rectangle (0.92,0.08);
+    \draw[ic,fInk] (0.22,-0.20) -- (0.22,0.20);
+    \node[sym,anchor=south,text=fInk] at (0.22,0.20) {\sy{τ}};
+    \fill[fBlue] (-0.34,0.11) -- (-0.44,0.28) -- (-0.24,0.28) -- cycle;
+    \node[sym,anchor=south,text=fBlue] at (-0.34,0.28) {\sy{s}};
+  }},
+  % ------------------------------------------------------------- accept / abstain marks
+  pics/acceptmark/.style={code={
+    \draw[ic,fInk] (0,0) circle (0.17);
+    \draw[ic,fInk] (-0.085,0.0) -- (-0.02,-0.07) -- (0.095,0.075);
+  }},
+  pics/abstainmark/.style={code={
+    \draw[ic,fInk] (0,0) circle (0.17);
+    \draw[ic,fInk] (-0.12,-0.12) -- (0.12,0.12);
+  }},
+  % ------------------------------------------------------------- source curve against realised target curve
+  pics/realised/.style={code={
+    \draw[ic,fMid] (-1.02,0.66) -- (-1.02,-0.60) -- (1.04,-0.60);
+    \draw[ic,fMid,dash pattern=on 0.1pt off 2.2pt] (-1.02,-0.26) -- (1.04,-0.26);
+    \node[sym,anchor=east,text=fInk] at (-1.07,-0.26) {\sy{ε}};
+    \draw[ic,fInk,dash pattern=on 2.6pt off 1.8pt,domain=-0.94:1.0,samples=40] plot (\x,{-0.52+1.12*exp(-1.25*(\x+1))});
+    \draw[ic,fBlue,domain=-0.94:1.0,samples=40] plot (\x,{-0.46+1.15*exp(-1.017*(\x+1))});
+    \foreach \x in {-0.60,-0.12,0.36}{\fill[fBlue] (\x,{-0.46+1.15*exp(-1.017*(\x+1))}) circle (0.055);}
+    \draw[ic,fBlue] (0.72,-0.26) -- (0.72,-0.60);
+    \draw[ic,fInk] (0.17,-0.26) -- (0.17,-0.60);
+    \node[sym,anchor=north,text=fInk] at (0.17,-0.64) {\nh};
+    \node[sym,anchor=north,text=fBlue] at (0.72,-0.64) {\nst};
+    \node[sym,anchor=west,text=fMid] at (1.08,-0.60) {\sy{n}};
+  }},
+  % ------------------------------------------------------------- safety: realised requirement against 2 x forecast
+  pics/safety/.style={code={
+    \fill[fTint] (-0.46,-0.08) rectangle (0.14,0.08);
+    \draw[ic,fMid] (-0.92,0) -- (0.92,0);
+    \draw[ic,fInk] (-0.46,-0.14) -- (-0.46,0.14);
+    \draw[ic,fInk] (0.14,-0.14) -- (0.14,0.14);
+    \node[sym,anchor=north,text=fInk] at (-0.46,-0.17) {\nh};
+    \node[sym,anchor=north,text=fInk] at (0.14,-0.17) {2\nh};
+    \fill[fBlue] (0.62,0.05) -- (0.52,0.22) -- (0.72,0.22) -- cycle;
+    \node[sym,anchor=north,text=fBlue] at (0.62,-0.17) {\nst};
+  }},
+  % ------------------------------------------------------------- risk-coverage curve
+  pics/riskcoverage/.style={code={
+    \draw[ic,fMid] (-1.02,0.66) -- (-1.02,-0.60) -- (1.04,-0.60);
+    \draw[ic,fMid,dash pattern=on 0.1pt off 2.2pt] (-1.02,-0.02) -- (1.04,-0.02);
+    \draw[ic,fInk,domain=-0.96:1.0,samples=40] plot (\x,{-0.54+1.04*pow((\x+0.96)/1.96,2.3)});
+    \draw[ic,fInk] (0.18,-0.02) -- (0.18,-0.60);
+    \node[sym,anchor=west,text=fMid] at (1.08,-0.60) {\sy{C}};
+    \node[sym,anchor=east,text=fMid] at (-1.07,0.46) {\sy{R}};
+  }},
+  % ------------------------------------------------------------- leave one benchmark out
+  pics/benchmarks/.style={code={
+    \foreach \x in {-1.00,-0.60,-0.20}{\filldraw[ic,draw=fInk,fill=fTint] (\x,-0.16) rectangle ++(0.32,0.32);}
+    \filldraw[ic,draw=fBlue,fill=fBlueL] (0.68,-0.16) rectangle ++(0.32,0.32);
+    \draw[ic,->,fInk] (0.17,0) -- (0.63,0);
+    \node[sym,anchor=south,text=fInk] at (0.38,0.03) {\sy{τ}};
+  }},
+}
+
+% grid: five columns; rows a, b (forecast time) and c (retrospective)
+\def\cA{1.86}\def\cB{5.28}\def\cC{8.72}\def\cD{12.32}\def\cE{15.92}
+\def\rA{-1.18}\def\rB{-3.98}\def\rC{-7.24}\def\band{-5.58}\def\rM{-2.58}\def\bus{-6.24}\def\trunk{17.62}
+\def\lA{-2.14}\def\lB{-4.70}\def\lC{-8.22}
+\useasboundingbox (0,0) rectangle (18,-9.14);
+\fill[fBand] (0,\band) rectangle (18,-8.64);
+% element titles and time labels
+\node[head] at (0.40,-0.17) {\textbf{a}\enspace Pilot-based labelling forecast};
+\node[head] at (0.40,\rB+1.10) {\textbf{b}\enspace Source--target reliability assessment};
+\node[head] at (0.40,\band-0.27) {\textbf{c}\enspace Independent retrospective validation};
+\node[time] at (17.40,-0.17) {Forecast time};
+\node[time] at (17.40,\band-0.27) {Retrospective};
+% a
+\pic at (\cA,\rA) {records=1};   \node[lbl] at (\cA,\lA) {Source training data};
+\pic at (\cB,\rA) {pilotcurve};  \node[lbl] at (\cB,\lA) {Learning-curve estimation};
+\pic at (\cC,\rA) {requirement}; \node[lbl] at (\cC,\lA) {Forecasted requirement};
+\draw[flowS] (\cA+0.90,\rA) -- (\cB-1.14,\rA);
+\draw[flowS] (\cB+1.14,\rA) -- (\cC-1.04,\rA);
+% b
+\pic at (\cA,\rB) {records=2};   \node[lbl] at (\cA,\lB) {Unlabelled target traffic};
+\pic at (\cB,\rB) {densities};   \node[lbl] at (\cB,\lB) {Distribution comparison};
+\pic at (\cC,\rB) {score};       \node[lbl] at (\cC,\lB) {Reliability assessment};
+\draw[flowT] (\cA+0.90,\rB) -- (\cB-1.14,\rB);
+\draw[flowT] (\cB+1.14,\rB) -- (\cC-1.04,\rB);
+% decision
+\filldraw[line width=1pt,draw=fInk,fill=white,line join=miter] (\cD-0.74,\rM) -- (\cD,\rM+0.42) -- (\cD+0.74,\rM) -- (\cD,\rM-0.42) -- cycle;
+\node[sym,text=fInk] at (\cD,\rM) {\sy{s} ≤ \sy{τ}};
+\draw[flowS] (\cC+1.04,\rA) -| (\cD,\rM+0.47);
+\draw[flowT] (\cC+1.04,\rB) -| (\cD,\rM-0.47);
+\coordinate (fork) at (\cD+1.08,\rM);
+\draw[line width=1pt,fInk] (\cD+0.74,\rM) -- (fork);
+\draw[flowS] (fork) |- (\cD+1.62,\rM+0.58);
+\draw[flowS] (fork) |- (\cD+1.62,\rM-0.58);
+\pic at (\cD+1.84,\rM+0.58) {acceptmark};  \node[lbl,anchor=west] at (\cD+2.10,\rM+0.58) {Accept};
+\pic at (\cD+1.84,\rM-0.58) {abstainmark}; \node[lbl,anchor=west] at (\cD+2.10,\rM-0.58) {Abstain};
+% c
+\pic at (\cA,\rC) {records=3};     \node[lbl] at (\cA,\lC) {Target ground truth};
+\pic at (\cB,\rC) {realised};      \node[lbl] at (\cB,\lC) {Realised requirement};
+\pic at (\cC,\rC) {safety};        \node[lbl] at (\cC,\lC) {Forecast-safety evaluation};
+\pic at (\cD,\rC) {riskcoverage};  \node[lbl] at (\cD,\lC) {Risk--coverage};
+\pic at (\cE,\rC) {benchmarks};    \node[lbl] at (\cE,\lC) {Cross-benchmark validation};
+\draw[flowV] (\cA+0.90,\rC) -- (\cB-1.14,\rC);
+\draw[flowV] (\cB+1.14,\rC) -- (\cC-1.04,\rC);
+\draw[flowV] (\cC+1.04,\rC) -- (\cD-1.14,\rC);
+\draw[flowV] (\cD+1.14,\rC) -- (\cE-1.04,\rC);
+% forecast and decision records passed to validation
+\draw[lineV] (\cD+3.34,\rM+0.58) -| (\trunk,\bus) -- (\cC,\bus);
+\draw[lineV] (\cD+3.34,\rM-0.58) -- (\trunk,\rM-0.58);
+\draw[flowV] (\cC,\bus) -- (\cC,\rC+0.56);
+\draw[flowV] (\cD,\bus) -- (\cD,\rC+0.74);
+\fill[fInk] (\cD,\bus) circle (0.05);
+\node[sym,text=fInk,anchor=south] at (\cD+2.30,\bus+0.05) {\nh, \sy{s}};
+% experimental control: target labels fix the attack share of the unlabelled target sample
+\draw[flowC] (\cA-0.86,\rC) -- (0.15,\rC) -- (0.15,\rB) -- (\cA-0.88,\rB);
+\node[note] at (0.40,\band+0.29) {Prevalence matching};
+% line key
+\def\kY{-8.90}
+\draw[line width=1pt,fInk] (3.40,\kY) -- (4.10,\kY);                          \node[note,text=fInk] at (4.22,\kY) {Forecast-time flow};
+\draw[lineV] (7.10,\kY) -- (7.80,\kY);                                        \node[note,text=fInk] at (7.92,\kY) {Retrospective evaluation};
+\draw[line width=1pt,fMid,dash pattern=on 0.9pt off 2pt,line cap=round] (11.50,\kY) -- (12.20,\kY); \node[note,text=fInk] at (12.32,\kY) {Experimental control};
+\end{tikzpicture}
+\end{document}

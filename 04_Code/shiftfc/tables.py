@@ -215,7 +215,7 @@ def table2():
          r"& Hypothesis & Result & Verdict \\", r"\midrule"]
     for i, r in enumerate(rows):
         if i == 7:
-            L.append(r"\midrule \multicolumn{4}{l}{\textit{Follow-up study (specified before it was run; not pre-specified with H1--H6)}} \\ \midrule")
+            L.append(r"\midrule \multicolumn{4}{l}{\textit{Source--target study (F1--F6)}} \\ \midrule")
         L.append(" & ".join(r) + r" \\")
     L += [r"\bottomrule", r"\end{tabular}"]
     _w("rev_table2_hypotheses.tex", "\n".join(L) + "\n")

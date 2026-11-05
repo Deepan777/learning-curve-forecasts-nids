@@ -2,7 +2,9 @@ __pycache__/
 *.pyc
 *.tmp
 05_Data/cache/
-05_Data/tasks/
+05_Data/tasks/*
+!05_Data/tasks/task_inventory.csv
+!05_Data/tasks/*__features.json
 05_Data/source/
 data/raw/*
 !data/raw/README.md

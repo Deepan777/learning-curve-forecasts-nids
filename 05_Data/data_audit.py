@@ -62,7 +62,7 @@ json.dump(res, open(os.path.join(HERE, "data_audit_results.json"), "w"), indent=
 
 # Supplementary Table S1
 L = [r"\begin{table}[ht]\centering\small",
-     r"\caption{Data-integrity audit (05\_Data/data\_audit.py), after the documented cleaning rules. Dup.: share of rows "
+     r"\caption{Data-integrity audit after the cleaning rules described in the main text. Dup.: share of rows "
      r"that exactly duplicate another row of the same dataset. Both labels: distinct feature vectors that occur with a "
      r"benign and an attack label.}",
      r"\label{tab:s_integrity}",

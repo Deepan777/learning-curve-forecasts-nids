@@ -75,7 +75,8 @@ def pkg_L2():
                 for mm in (4, 8, 16, 32, 64, 128):
                     c = f"be_{tag}_m{mm}"
                     avail = c in gg and gg[c].notna().any()            # m larger than the labelling pool: not run
-                    r[f"unsafe_made_safe_m{mm}"] = int((uns[c] <= EPS).sum()) if avail else np.nan
+                    av_u = c in uns and uns[c].notna().any()           # unsafe forecasts with m flows available
+                    r[f"unsafe_made_safe_m{mm}"] = int((uns[c] <= EPS).sum()) if av_u else np.nan
                     r[f"share_reach_m{mm}"] = float((gg[c] <= EPS).mean()) if avail else np.nan
                     r[f"median_be_m{mm}"] = float(gg[c].median()) if c in gg else np.nan
                 r["median_be_m0"] = float(gg[f"be0_{tag}"].median())

@@ -1,19 +1,19 @@
 sid,learner,verifiable,unsafe,verifiable_common,unsafe_common,e_max,e_max_common,share_target_kept,new_subtypes
-temporal__unsw__Analysis,HGB,True,False,True,False,0.0072859376803230905,0.006874285714285713,0.22619734564339292,Port Scanners; Spam
-temporal__unsw__Analysis,LogReg,True,True,True,True,0.01372030005770335,0.04748142857142857,0.22619734564339292,Port Scanners; Spam
-temporal__unsw__Analysis,RF,True,False,True,False,0.00268665320253891,0.0013655102040816326,0.22619734564339292,Port Scanners; Spam
-temporal__unsw__Analysis,kNN1,True,True,True,True,0.09483013848817075,0.40572224489795916,0.22619734564339292,Port Scanners; Spam
-temporal__unsw__Analysis,kNN5,True,True,True,True,0.09580568955568372,0.4046842857142857,0.22619734564339292,Port Scanners; Spam
+temporal__unsw__Analysis,HGB,True,False,True,False,0.0072859376803230905,0.007079672047542102,0.996537795729948,
+temporal__unsw__Analysis,LogReg,True,True,True,True,0.01372030005770335,0.011754448947893013,0.996537795729948,
+temporal__unsw__Analysis,RF,True,False,True,False,0.00268665320253891,0.0027524647829895933,0.996537795729948,
+temporal__unsw__Analysis,kNN1,True,True,True,True,0.09483013848817075,0.08174906184772959,0.996537795729948,
+temporal__unsw__Analysis,kNN5,True,True,True,True,0.09580568955568372,0.08296465357147331,0.996537795729948,
 temporal__unsw__DoS,HGB,True,False,True,False,0.00293499999999999,0.003914917453670643,0.6526500000000001,IGMP
 temporal__unsw__DoS,LogReg,True,True,True,True,0.006499999999999989,0.008701108677783495,0.6526500000000001,IGMP
 temporal__unsw__DoS,RF,False,False,False,False,0.00194499999999997,0.003242048057862876,0.6526500000000001,IGMP
 temporal__unsw__DoS,kNN1,False,False,False,False,0.00858999999999998,0.010306086421504736,0.6526500000000001,IGMP
 temporal__unsw__DoS,kNN5,False,False,False,False,0.01405999999999998,0.01787915486527088,0.6526500000000001,IGMP
-temporal__unsw__Exploits,HGB,True,False,True,False,0.00122499999999999,0.001168418697408737,0.71505,Miscellaneous; Unix r Service
-temporal__unsw__Exploits,LogReg,True,False,True,True,0.00513999999999997,0.005240323445400122,0.71505,Miscellaneous; Unix r Service
-temporal__unsw__Exploits,RF,True,False,True,False,0.00109999999999998,0.0007956728276410105,0.71505,Miscellaneous; Unix r Service
-temporal__unsw__Exploits,kNN1,True,False,True,False,0.007104999999999991,0.007218625056769476,0.71505,Miscellaneous; Unix r Service
-temporal__unsw__Exploits,kNN5,False,False,False,False,0.00866999999999998,0.008900546711152379,0.71505,Miscellaneous; Unix r Service
+temporal__unsw__Exploits,HGB,True,False,True,False,0.00122499999999999,0.001168418697408737,0.71505,Miscellaneous
+temporal__unsw__Exploits,LogReg,True,False,True,True,0.00513999999999997,0.005240323445400122,0.71505,Miscellaneous
+temporal__unsw__Exploits,RF,True,False,True,False,0.00109999999999998,0.0007956728276410105,0.71505,Miscellaneous
+temporal__unsw__Exploits,kNN1,True,False,True,False,0.007104999999999991,0.007218625056769476,0.71505,Miscellaneous
+temporal__unsw__Exploits,kNN5,False,False,False,False,0.00866999999999998,0.008900546711152379,0.71505,Miscellaneous
 temporal__unsw__Fuzzers,HGB,True,False,True,False,0.0008550000000000001,0.0007129957590752956,0.9999000000000001,
 temporal__unsw__Fuzzers,LogReg,True,False,True,False,0.00306499999999998,0.00287005438287316,0.9999000000000001,
 temporal__unsw__Fuzzers,RF,True,False,True,False,0.000705,0.0005764800944320703,0.9999000000000001,

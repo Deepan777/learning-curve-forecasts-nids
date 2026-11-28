@@ -47,7 +47,15 @@ for c in ("sport", "dsport", "start", "last"):
     gt[c] = pd.to_numeric(gt[c], errors="coerce")
 gt["proto"] = gt.proto.astype(str).str.strip().str.lower()
 gt["cat"] = gt["cat"].astype(str).str.strip()
-gt["sub"] = gt["sub"].astype(str).str.strip()
+gt["sub"] = gt["sub"].astype(str).str.strip().str.replace(r"\s+", " ", regex=True)
+# the release spells some subcategories in singular and plural form (e.g. 'Port Scanner' / 'Port Scanners'):
+# within each attack category, a name that equals another name plus a final 's' is mapped to the singular form
+for _cat, _g in gt.groupby("cat"):
+    _names = {n for n in _g["sub"] if isinstance(n, str)}
+    _map = {n: n[:-1] for n in _names if n.endswith("s") and n[:-1] in _names}
+    if _map:
+        gt.loc[_g.index, "sub"] = _g["sub"].replace(_map)
+MIN_NEW_SHARE = 0.01        # a sub-type counts as new only if it forms >= 1% of the resolved target attack flows
 key = ["proto", "srcip", "sport", "dstip", "dsport"]
 gtg = {k: g[["start", "last", "cat", "sub", "name"]].values for k, g in gt.groupby(key)}
 
@@ -97,7 +105,7 @@ for fam in fams:
             ps, pt = ok_s.value_counts(normalize=True), ok_t.value_counts(normalize=True)
             allk = ps.index.union(pt.index)
             tv = 0.5 * float(np.abs(ps.reindex(allk, fill_value=0) - pt.reindex(allk, fill_value=0)).sum())
-            new = [s for s in pt.index if s not in ps.index]
+            new = [s for s in pt.index if s not in ps.index and pt[s] >= MIN_NEW_SHARE]
             comp.append(dict(sid=sc["sid"], family=fam, src_flows=len(s_src), tgt_flows=len(s_tgt),
                              src_resolved=float(len(ok_s) / len(s_src)), tgt_resolved=float(len(ok_t) / len(s_tgt)),
                              n_sub_src=len(ps), n_sub_tgt=len(pt), tv_distance=tv,

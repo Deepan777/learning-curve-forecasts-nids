@@ -21,6 +21,9 @@ execution), their result tables in `13_Results/revision/`, the revised figures i
 Supplementary Information and response. The v1.0.2 code and result files are unchanged. Release notes:
 `revision/RELEASE_NOTES_v1.1.0.md`.
 
+Release v1.1.1 corrects the UNSW-NB15 sub-type matching (subcategory names spelled in singular and plural form are
+merged) and three table details; see `revision/RELEASE_NOTES_v1.1.1.md`.
+
 ## Repository layout
 
 ```

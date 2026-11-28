@@ -1,4 +1,4 @@
-# Revision analyses (release v1.1.0)
+# Revision analyses (release v1.1.1)
 
 Analyses added for the first revision of the manuscript. They read the v1.0.2 result files and the per-flow outputs of
 one instrumented rerun; nothing in `04_Code/lcurve`, `04_Code/shiftfc` or the v1.0.2 result folders is modified.

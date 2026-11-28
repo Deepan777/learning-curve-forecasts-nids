@@ -300,7 +300,7 @@ def benchmarks():
         ww = w[(w.kind == k) & (w.outcome == "within2")].iloc[0]
         e = ex[(ex.kind == k) & (ex.rule == "budget")]
         exs = (f"; excess over in-distribution {p1(e.pooled.iloc[0])}" + ci(e.lo.iloc[0], e.hi.iloc[0])) if len(e) else ""
-        body.append([KN[k], "pooled; family-, benchmark-weighted", f"{int(un.loc[k, 'clusters_verifiable'])}",
+        body.append([KN[k], "pooled; family-, benchmark-weighted", f"{int(un.loc[k, 'clusters_verifiable'])} clusters",
                      f"{p1(ww.pooled)}; {p1(ww.family_weighted)}; {p1(ww.benchmark_weighted)}",
                      f"{p1(wu.pooled)}; {p1(wu.family_weighted)}; {p1(wu.benchmark_weighted)}", "", exs.lstrip("; ")])
     rows = [hdr] + body
@@ -401,7 +401,7 @@ def s11():
     fl = pd.read_csv(os.path.join(R, "G", "labelblind", "folds.csv"))
     fp = pd.read_csv(os.path.join(R, "G", "prevmatched", "folds.csv"))
     fl, fp = fl[fl.rule == "budget"], fp[fp.rule == "budget"]
-    hdr = ["Score", "AUROC, all", "AUROC, shifted only", "AURC", "Unsafe at 50\\% cov.", "LODO coverage",
+    hdr = ["Score", "AUROC, all", "AUROC, shifted only", "AURC", "Unsafe at 50\\% cov.", "Unsafe at 75\\% cov.", "LODO coverage",
            "LODO unsafe", "AUROC, prevalence-matched", "LODO unsafe, prevalence-matched"]
     body = []
     for s_, name in SIG.items():
@@ -410,13 +410,13 @@ def s11():
         a2, u2, e2 = _pooled(fp, s_)
         body.append([name, f"{r.auroc:.2f} ({r.lo:.2f}--{r.hi:.2f})",
                      f"{r.auroc_shift:.2f} ({r.lo_shift:.2f}--{r.hi_shift:.2f})", f"{r.aurc:.3f}",
-                     p1(r.risk50), f"{p1(a / e)} [{a}]", p1(u / a) if a else "--",
+                     p1(r.risk50), p1(r.risk75), f"{p1(a / e)} [{a}]", p1(u / a) if a else "--",
                      f"{q.auroc:.2f} ({q.auroc_lo:.2f}--{q.auroc_hi:.2f})", p1(u2 / a2) if a2 else "--"])
     base = lb.loc["ks_share"]
-    body.append(["No abstention", "0.50", "0.50", f"{base.unsafe / base.n:.3f}", p1(base.unsafe / base.n), "100.0",
+    body.append(["No abstention", "0.50", "0.50", f"{base.unsafe / base.n:.3f}", p1(base.unsafe / base.n), p1(base.unsafe / base.n), "100.0",
                  p1(base.unsafe / base.n), "0.50", p1(base.unsafe / base.n)])
     rows = [hdr] + body
-    write("supp_signals.tex", tabular("lrrrrrrrr", rows, mid={len(rows) - 2: "\\midrule"}), whole_new=True,
+    write("supp_signals.tex", tabular("lrrrrrrrrr", rows, mid={len(rows) - 2: "\\midrule"}), whole_new=True,
           ledger_rows=rows)
 
 
@@ -574,13 +574,14 @@ def common():
             ds, fam = r.sid.split("__")[1:3]
             if ds == "cicids":
                 nw = tc.loc[r.sid, "subtypes_only_in_target"]
-                nw = "none" if not isinstance(nw, str) or not nw else nw.replace("Web Attack ", "")
+                nw = "none" if not isinstance(nw, str) or not nw else nw.replace("Web Attack ", "").replace("Sql Injection", "SQL Injection")
             else:
                 nw = uc.loc[r.sid, "new_subtypes"] or "none"
             body.append([f"{DN[ds]} {fam}", nw, frac(r.unsafe, r.verifiable), frac(r.unsafe_common, r.verifiable_common),
                          f"{100 * r.e_max_median:.2f} / {100 * r.e_max_common_median:.2f}"])
     cc = pd.read_csv(os.path.join(R, "I", "common_composition_by_source.csv")).iloc[0]
-    body.append(["Scenarios with new sub-types", "", "17/28", f"{int(cc.unsafe)}/{int(cc.verifiable)}"
+    full = pd.read_csv(os.path.join(R, "I", "summary_by_source.csv")).set_index("source").loc["temporal, new sub-types"]
+    body.append(["Scenarios with new sub-types", "", f"{int(full.unsafe)}/{int(full.verifiable)}", f"{int(cc.unsafe)}/{int(cc.verifiable)}"
                  + ci(cc.lo, cc.hi), ""])
     rows = [hdr] + body
     write("r1_common.tex", tabular("llrrr", rows, mid={len(rows) - 2: "\\midrule"}), whole_new=True, ledger_rows=rows)

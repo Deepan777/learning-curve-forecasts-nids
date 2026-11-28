@@ -258,19 +258,24 @@ def pilot():
     d1 = pd.read_csv(os.path.join(R, "D", "D1_summary.csv")).set_index("kind")
     d2 = pd.read_csv(os.path.join(R, "D", "D2_summary.csv")).set_index("kind")
     sp = pd.read_csv(os.path.join(R, "D", "D2_spread_summary.csv")).set_index("kind")
-    hdr = ["Scenario type", "Labels per repeat, median (range)", "Distinct labels, 10 repeats, median (range)",
+    hdr = ["Scenario type", "Training labels per repeat", "Validation attack labels per repeat, median (range)",
+           "Validation benign labels per repeat, median (range)", "Labels per repeat, median (range)",
+           "Distinct labels, 10 repeats, median (range)",
            "Within $\\times2$, mean curve (\\%)", "Within $\\times2$, single pilot (\\%)", "Unsafe, mean curve (\\%)",
            "Unsafe, single pilot (\\%)", "Spread of $\\log_2\\hat n_r$, median (90th pct.)"]
     body = []
     for k in C.KINDS:
         a, b, s = d1.loc[k], d2.loc[k], sp.loc[k]
-        body.append([KN[k], f"{a.labels_per_rep_median:,.0f} ({a.labels_per_rep_min:,.0f}--{a.labels_per_rep_max:,.0f})",
+        body.append([KN[k], f"{a.train_labels_per_rep_median:,.0f}",
+                     f"{a.val_attack_per_rep_median:,.0f} ({a.val_attack_per_rep_min:,.0f}--{a.val_attack_per_rep_max:,.0f})",
+                     f"{a.val_benign_per_rep_median:,.0f} ({a.val_benign_per_rep_min:,.0f}--{a.val_benign_per_rep_max:,.0f})",
+                     f"{a.labels_per_rep_median:,.0f} ({a.labels_per_rep_min:,.0f}--{a.labels_per_rep_max:,.0f})",
                      f"{a.distinct_total_median:,.0f} ({a.distinct_total_min:,.0f}--{a.distinct_total_max:,.0f})",
                      p1(b.within_mean_curve), f"{p1(b.within_mean)} ({p1(b.within_p10)}--{p1(b.within_p90)})",
                      p1(b.unsafe_mean_curve), f"{p1(b.unsafe_mean)} ({p1(b.unsafe_p10)}--{p1(b.unsafe_p90)})",
                      f"{s.median_log2_range:.2f} ({s.p90_log2_range:.2f})"])
     rows = [hdr] + body
-    write("r1_pilot.tex", tabular("lrrrrrrr", rows), whole_new=True, ledger_rows=rows)
+    write("r1_pilot.tex", tabular("lrrrrrrrrrr", rows), whole_new=True, ledger_rows=rows)
 
 
 # ------------------------------------------------------------------ H: benchmarks, weighting, leave-one-out, excess

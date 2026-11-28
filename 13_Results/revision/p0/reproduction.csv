@@ -1,0 +1,129 @@
+key,value,brief,match
+id.scenarios,24,,True
+id.forecasts,120,,True
+id.cat.measurable,85,,True
+id.cat.both_beyond,28,,True
+id.cat.false_assurance,1,,True
+id.cat.conservative_miss,6,,True
+id.within2,76,,True
+id.within2_pct,89.4,,True
+id.target_never,29,,True
+id.verifiable,83,,True
+id.unsafe,1,,True
+id.unsafe_pct,1.2,,True
+id.unsafe_excl_subgrid,0/82,,True
+temporal.scenarios,14,,True
+temporal.forecasts,70,,True
+temporal.cat.measurable,42,,True
+temporal.cat.both_beyond,9,,True
+temporal.cat.false_assurance,17,,True
+temporal.cat.conservative_miss,2,,True
+temporal.within2,34,,True
+temporal.within2_pct,81.0,,True
+temporal.target_never,26,,True
+temporal.verifiable,54,,True
+temporal.unsafe,23,,True
+temporal.unsafe_pct,42.6,,True
+temporal.unsafe_excl_subgrid,22/53,,True
+benign.scenarios,14,,True
+benign.forecasts,70,,True
+benign.cat.measurable,61,,True
+benign.cat.both_beyond,3,,True
+benign.cat.false_assurance,1,,True
+benign.cat.conservative_miss,5,,True
+benign.within2,56,,True
+benign.within2_pct,91.8,,True
+benign.target_never,4,,True
+benign.verifiable,60,,True
+benign.unsafe,3,,True
+benign.unsafe_pct,5.0,,True
+benign.unsafe_excl_subgrid,2/59,,True
+lovo.scenarios,47,,True
+lovo.forecasts,235,,True
+lovo.cat.measurable,60,,True
+lovo.cat.both_beyond,81,,True
+lovo.cat.false_assurance,86,,True
+lovo.cat.conservative_miss,8,,True
+lovo.within2,17,,True
+lovo.within2_pct,28.3,,True
+lovo.target_never,167,,True
+lovo.verifiable,142,,True
+lovo.unsafe,107,,True
+lovo.unsafe_pct,75.4,,True
+lovo.unsafe_excl_subgrid,106/141,,True
+all.verifiable,339,,True
+all.unsafe,134,,True
+all.unsafe_pct,39.5,,True
+shift.verifiable,256,,True
+subgrid.n,4,,True
+subgrid.sids,benign__cicids__BruteForce|HGB; id__cicids__BruteForce|HGB; lovo__cicids__BruteForce__FTP-Patator|HGB; temporal__cicids__BruteForce|HGB,,True
+auroc.all.ks_share,0.892,,True
+auroc.shift.ks_share,0.828,,True
+lodo.ks_share.accepted,112,,True
+lodo.ks_share.unsafe_acc,10,,True
+lodo.ks_share.coverage_pct,33.0,,True
+lodo.ks_share.fold.cicids,tau=0.2814 n=96 acc=51 unsafe=10 acc_id=22 acc_shift=29 unsafe_shift=9,,True
+lodo.ks_share.fold.ciciot,tau=0.2143 n=92 acc=15 unsafe=0 acc_id=15 acc_shift=0 unsafe_shift=0,,True
+lodo.ks_share.fold.nslkdd,tau=0.2143 n=43 acc=7 unsafe=0 acc_id=7 acc_shift=0 unsafe_shift=0,,True
+lodo.ks_share.fold.unsw,tau=0.002857 n=108 acc=39 unsafe=0 acc_id=39 acc_shift=0 unsafe_shift=0,,True
+auroc.all.c2st_adj,0.602,,True
+auroc.shift.c2st_adj,0.343,,True
+lodo.c2st_adj.accepted,91,,True
+lodo.c2st_adj.unsafe_acc,9,,True
+lodo.c2st_adj.coverage_pct,26.8,,True
+lodo.c2st_adj.fold.cicids,tau=0.5821 n=96 acc=25 unsafe=4 acc_id=22 acc_shift=3 unsafe_shift=3,,True
+lodo.c2st_adj.fold.ciciot,tau=0.5463 n=92 acc=15 unsafe=0 acc_id=15 acc_shift=0 unsafe_shift=0,,True
+lodo.c2st_adj.fold.nslkdd,tau=0.6197 n=43 acc=12 unsafe=5 acc_id=7 acc_shift=5 unsafe_shift=5,,True
+lodo.c2st_adj.fold.unsw,tau=0.5463 n=108 acc=39 unsafe=0 acc_id=39 acc_shift=0 unsafe_shift=0,,True
+auroc.all.c2st_auc,0.688,,True
+auroc.shift.c2st_auc,0.488,,True
+lodo.c2st_auc.accepted,105,,True
+lodo.c2st_auc.unsafe_acc,13,,True
+lodo.c2st_auc.coverage_pct,31.0,,True
+lodo.c2st_auc.fold.cicids,tau=0.6415 n=96 acc=39 unsafe=8 acc_id=22 acc_shift=17 unsafe_shift=7,,True
+lodo.c2st_auc.fold.ciciot,tau=0.6356 n=92 acc=15 unsafe=0 acc_id=15 acc_shift=0 unsafe_shift=0,,True
+lodo.c2st_auc.fold.nslkdd,tau=0.6602 n=43 acc=12 unsafe=5 acc_id=7 acc_shift=5 unsafe_shift=5,,True
+lodo.c2st_auc.fold.unsw,tau=0.62 n=108 acc=39 unsafe=0 acc_id=39 acc_shift=0 unsafe_shift=0,,True
+auroc.all.conf_drop,0.857,,True
+auroc.shift.conf_drop,0.829,,True
+lodo.conf_drop.accepted,87,,True
+lodo.conf_drop.unsafe_acc,16,,True
+lodo.conf_drop.coverage_pct,25.7,,True
+lodo.conf_drop.fold.cicids,tau=0.000368 n=96 acc=28 unsafe=4 acc_id=12 acc_shift=16 unsafe_shift=3,,True
+lodo.conf_drop.fold.ciciot,tau=0.001142 n=92 acc=42 unsafe=7 acc_id=15 acc_shift=27 unsafe_shift=7,,True
+lodo.conf_drop.fold.nslkdd,tau=0.002434 n=43 acc=12 unsafe=5 acc_id=7 acc_shift=5 unsafe_shift=5,,True
+lodo.conf_drop.fold.unsw,tau=-0.001472 n=108 acc=5 unsafe=0 acc_id=0 acc_shift=5 unsafe_shift=0,,True
+auroc.all.disagree_delta,0.805,,True
+auroc.shift.disagree_delta,0.791,,True
+lodo.disagree_delta.accepted,12,,True
+lodo.disagree_delta.unsafe_acc,10,,True
+lodo.disagree_delta.coverage_pct,3.5,,True
+lodo.disagree_delta.fold.cicids,tau=-inf n=96 acc=0 unsafe=0 acc_id=0 acc_shift=0 unsafe_shift=0,,True
+lodo.disagree_delta.fold.ciciot,tau=-inf n=92 acc=0 unsafe=0 acc_id=0 acc_shift=0 unsafe_shift=0,,True
+lodo.disagree_delta.fold.nslkdd,tau=0.0005333 n=43 acc=12 unsafe=10 acc_id=0 acc_shift=12 unsafe_shift=10,,True
+lodo.disagree_delta.fold.unsw,tau=-inf n=108 acc=0 unsafe=0 acc_id=0 acc_shift=0 unsafe_shift=0,,True
+auroc.all.pilot_width,0.568,,True
+auroc.shift.pilot_width,0.569,,True
+lodo.pilot_width.accepted,3,,True
+lodo.pilot_width.unsafe_acc,3,,True
+lodo.pilot_width.coverage_pct,0.9,,True
+lodo.pilot_width.fold.cicids,tau=0.3103 n=96 acc=3 unsafe=3 acc_id=0 acc_shift=3 unsafe_shift=3,,True
+lodo.pilot_width.fold.ciciot,tau=-inf n=92 acc=0 unsafe=0 acc_id=0 acc_shift=0 unsafe_shift=0,,True
+lodo.pilot_width.fold.nslkdd,tau=-inf n=43 acc=0 unsafe=0 acc_id=0 acc_shift=0 unsafe_shift=0,,True
+lodo.pilot_width.fold.unsw,tau=-inf n=108 acc=0 unsafe=0 acc_id=0 acc_shift=0 unsafe_shift=0,,True
+curves.n,495,,True
+curves.nonmonotone_any_increase,214,,True
+curves.reach_then_rise_above_eps,16,,True
+lovo.high_err,156,,True
+lovo.high_err_auc95,55,,True
+bybench.benign.cicids,3/22 (14%),,True
+bybench.benign.unsw,0/38 (0%),,True
+bybench.id.cicids,1/22 (5%),,True
+bybench.id.ciciot,0/15 (0%),,True
+bybench.id.nslkdd,0/7 (0%),,True
+bybench.id.unsw,0/39 (0%),,True
+bybench.lovo.cicids,28/29 (97%),,True
+bybench.lovo.ciciot,46/77 (60%),,True
+bybench.lovo.nslkdd,33/36 (92%),,True
+bybench.temporal.cicids,16/23 (70%),,True
+bybench.temporal.unsw,7/31 (23%),,True

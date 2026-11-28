@@ -1,0 +1,7 @@
+sid,verifiable,unsafe,verifiable_common,unsafe_common,e_max_median,e_max_common_median
+temporal__cicids__Botnet,1,1,1,1,0.3316166400365213,0.33161664003652136
+temporal__cicids__BruteForce,5,4,5,0,0.416425,0.00052
+temporal__cicids__DDoS,5,2,5,2,0.00249609053497939,0.002496090534979424
+temporal__cicids__DoS,3,3,3,3,0.03652499999999999,0.01437083445832501
+temporal__cicids__PortScan,5,0,5,0,0.0021539377289377,0.002153937728937729
+temporal__cicids__WebAttack,4,4,4,1,0.014940223375806161,0.0022324471710974776

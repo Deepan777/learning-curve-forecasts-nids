@@ -1,0 +1,15 @@
+sid,verifiable,unsafe,p_verifiable,p_unsafe,tv_distance,subtypes_only_in_target
+temporal__cicids__Botnet,1,1,1,1,0.0,
+temporal__cicids__BruteForce,5,4,5,5,0.8795,SSH-Patator
+temporal__cicids__DDoS,5,2,5,3,0.0,
+temporal__cicids__DoS,3,3,3,3,0.3687283737024222,DoS GoldenEye
+temporal__cicids__PortScan,5,0,5,0,0.0,
+temporal__cicids__WebAttack,4,4,4,4,0.7843822843822844,Web Attack Sql Injection; Web Attack XSS
+temporal__unsw__Analysis,5,3,5,3,,
+temporal__unsw__Backdoor,0,0,0,0,,
+temporal__unsw__DoS,2,1,2,1,,
+temporal__unsw__Exploits,4,0,4,0,,
+temporal__unsw__Fuzzers,5,0,5,0,,
+temporal__unsw__Generic,5,1,5,1,,
+temporal__unsw__Reconnaissance,5,2,5,2,,
+temporal__unsw__Shellcode,5,0,5,0,,

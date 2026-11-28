@@ -1,0 +1,9 @@
+sid,learner,kind,fc,budget,n_max,nstar_tgt,e_tgt_at_B,p_verifiable,p_unsafe,verifiable,unsafe,boundary
+benign__cicids__BruteForce,HGB,benign,1.7691844470985825e-06,4.0,4096.0,4.0,0.0037099999999999898,True,True,True,False,True
+id__cicids__BruteForce,HGB,id,0.011676653384768147,4.0,4096.0,4.0,0.00378,True,True,True,False,True
+lovo__cicids__BruteForce__FTP-Patator,HGB,lovo,0.01232551093032732,4.0,2048.0,4.0,0.003035,True,True,True,False,True
+lovo__ciciot__DDoS__DDoS-PSHACK_Flood__noart,LogReg,lovo,83.33392908688744,167,16384.0,43.394389423455756,0.038643679254338564,True,False,True,True,False
+lovo__ciciot__DDoS__DDoS-PSHACK_Flood__noart,kNN5,lovo,194.61379051524705,390,16384.0,15.532287845016562,0.4574246793466621,True,False,True,True,False
+lovo__ciciot__Mirai__Mirai-udpplain__noart,kNN1,lovo,8.599727760090232,18,8192.0,7.787622728967093,0.06631862304955781,True,False,True,True,False
+temporal__cicids__BruteForce,HGB,temporal,0.061169534142903374,4.0,4096.0,4.0,0.00105,True,True,True,False,True
+temporal__cicids__DDoS,LogReg,temporal,72.67006139572149,146,1024.0,145.9511058368079,0.009998865786629908,True,True,True,False,False

@@ -1,0 +1,7 @@
+source,cell,affected
+benign change,2/60,30
+held-out variant,102/133,140
+in-distribution,1/81,50
+"temporal, composition unknown",0/0,0
+"temporal, new sub-types",17/28,15
+"temporal, no new sub-types",4/25,15

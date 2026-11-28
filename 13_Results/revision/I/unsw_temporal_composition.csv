@@ -1,0 +1,9 @@
+sid,family,src_flows,tgt_flows,src_resolved,tgt_resolved,n_sub_src,n_sub_tgt,tv_distance,new_subtypes,new_share_tgt,top_src,top_tgt
+temporal__unsw__Analysis,Analysis,299,1733,1.0,1.0,2,3,0.8060200668896321,Port Scanners; Spam,0.7738026543566071,Port Scanner 81%; HTML 19%,Port Scanners 77%; HTML 23%; Spam 0%
+temporal__unsw__Backdoor,Backdoor,297,1583,0.0,1.0,0,0,0.0,,0.0,,
+temporal__unsw__DoS,DoS,823,2000,0.9793438639125152,0.67,32,28,0.2475389800377764,IGMP,0.029104477611940297,Miscellaneous 53%; Browser 19%; Microsoft Office 6%,Miscellaneous 32%; Browser 28%; Microsoft Office 9%
+temporal__unsw__Exploits,Exploits,4040,2000,0.8608910891089109,0.858,46,41,0.27737553801383585,Miscellaneous; Unix r Service,0.16025641025641024,Miscellaneous Batch 23%; Browser 20%; Web Application 13%,Browser 22%; Clientside 19%; Miscellaneous 16%
+temporal__unsw__Fuzzers,Fuzzers,3911,2000,1.0,1.0,10,10,0.12369611352595243,,0.0,BGP 32%; SMB 19%; RIP 11%,SMB 24%; BGP 24%; RIP 13%
+temporal__unsw__Generic,Generic,1896,2000,1.0,1.0,7,7,0.0189282700421941,,0.0,IXIA 93%; SIP 3%; SMTP 2%,IXIA 95%; SIP 2%; SMTP 1%
+temporal__unsw__Reconnaissance,Reconnaissance,1395,2000,0.9985663082437276,0.9485,14,11,0.21515855503135078,SunRPC Portmapper (UDP),0.07749077490774908,SunRPC Portmapper (TCP) TCP Service 25%; SunRPC Portmapper (TCP) UDP Service 25%; HTTP 22%,SunRPC Portmapper (TCP) TCP Service 25%; HTTP 24%; SunRPC Portmapper (TCP) UDP Service 23%
+temporal__unsw__Shellcode,Shellcode,223,1233,1.0,1.0,15,15,0.01367112915016419,,0.0,BSD 20%; Linux 17%; Windows 13%,BSD 20%; Linux 18%; Windows 14%

@@ -1,0 +1,7 @@
+fam,verifiable_T,unsafe_T,verifiable_P,unsafe_P
+Botnet,1,1,1,1
+BruteForce,5,4,5,4
+DDoS,5,2,5,2
+DoS,4,4,3,3
+PortScan,5,0,5,0
+WebAttack,4,4,4,4

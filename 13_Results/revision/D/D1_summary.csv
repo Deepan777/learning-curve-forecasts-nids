@@ -1,0 +1,6 @@
+kind,scenarios,train_labels_per_rep_median,train_labels_per_rep_min,train_labels_per_rep_max,val_attack_per_rep_median,val_attack_per_rep_min,val_attack_per_rep_max,val_benign_per_rep_median,val_benign_per_rep_min,val_benign_per_rep_max,labels_per_rep_median,labels_per_rep_min,labels_per_rep_max,distinct_attack_median,distinct_attack_min,distinct_attack_max,distinct_benign_median,distinct_benign_min,distinct_benign_max,distinct_total_median,distinct_total_min,distinct_total_max
+all,99,256.0,256,256,1000.0,44,1000,2500.0,510,2500,3756.0,1392,3756,8160.0,223,10215,23305.0,2407,23448,29477.0,5312,33598
+id,24,256.0,256,256,1000.0,139,1000,2500.0,2500,2500,3756.0,2895,3756,8052.5,953,10172,23357.0,22059,23448,31256.5,23060,33598
+temporal,14,256.0,256,256,329.0,44,1000,2500.0,510,2500,2867.5,1392,3598,1573.5,223,9381,21057.5,2407,21155,21329.0,5312,24897
+benign,14,256.0,256,256,1000.0,204,1000,2500.0,2500,2500,3756.0,2960,3756,6850.0,1346,10215,21053.5,16383,21160,25688.0,18151,30552
+lovo,47,256.0,256,256,1000.0,134,1000,2500.0,2500,2500,3756.0,2890,3756,8491.0,667,10110,23319.0,22021,23437,31805.0,24081,33423

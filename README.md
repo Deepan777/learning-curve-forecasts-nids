@@ -3,7 +3,7 @@
 Code, protocols, per-fit records and result files for the article
 
 > Joshitha N, P. Deepanramkumar and A. Helen Sharmila.
-> **Learning-curve forecasts underestimate the labels intrusion detectors need for unseen attack variants**.
+> **Learning-curve forecasts underestimate how much labelled source traffic intrusion detectors need for unseen attack variants**.
 > Manuscript, 2026.
 
 The study asks whether the number of labelled flows that an intrusion detector needs can be forecast from a small
@@ -12,6 +12,14 @@ requirements realised on target traffic in 99 source-target scenarios (in-distri
 benign traffic and held-out attack variants) built from four public benchmarks, five classifiers and 24 attack
 families, and evaluates scores computed without target labels as abstention signals. It does not propose a new
 detector.
+
+## Revision (release v1.1.0)
+
+Release v1.1.0 adds the analyses of the first revision in `04_Code/revision/` (see its README for the order of
+execution), their result tables in `13_Results/revision/`, the revised figures in `11_Figures/revision/` and
+`revision/numbers_ledger.csv`, which records the source file and script of every number in the revised manuscript,
+Supplementary Information and response. The v1.0.2 code and result files are unchanged. Release notes:
+`revision/RELEASE_NOTES_v1.1.0.md`.
 
 ## Repository layout
 

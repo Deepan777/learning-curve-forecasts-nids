@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code or these results, please cite the article."
 title: "learning-curve-forecasts-nids: code and results"
 type: software
-version: 1.0.2
+version: 1.1.0
 license: MIT
 repository-code: "https://github.com/Deepan777/learning-curve-forecasts-nids"
 authors:
@@ -14,7 +14,7 @@ authors:
     given-names: "A."
 preferred-citation:
   type: unpublished
-  title: "Learning-curve forecasts underestimate the labels intrusion detectors need for unseen attack variants"
+  title: "Learning-curve forecasts underestimate how much labelled source traffic intrusion detectors need for unseen attack variants"
   authors:
     - family-names: "N"
       given-names: "Joshitha"

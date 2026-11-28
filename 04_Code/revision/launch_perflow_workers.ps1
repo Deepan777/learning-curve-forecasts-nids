@@ -1,8 +1,8 @@
 # Launch the per-flow rerun workers through WMI (not children of the calling session). Finished scenario x repeat
 # files are skipped, so the script can be re-run at any time to resume.
 param([int]$Workers = 6)
-$root = "E:\VIT VELLORE RESEARCH\PAPER 5 --FedAPS-CFO\FedAPS-CFO  Extension Paper 1"
-$py = "E:\VIT VELLORE RESEARCH\00_SHARED_ENVIRONMENTS\python_envs\semsafe_iomt_env\Scripts\python.exe"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path          # repository root
+$py = if ($env:LCF_PYTHON) { $env:LCF_PYTHON } else { (Get-Command python).Source }   # Python with the packages of 04_Code/requirements.txt
 $code = "$root\04_Code\revision"
 $out = "$root\06_Experiments\revision\perflow"
 $logs = "$root\06_Experiments\revision\logs"

@@ -1,7 +1,7 @@
 # Launch the Tier-2 analysis workers through WMI; finished scenario x repeat files are skipped (resumable).
 param([int]$Workers = 6, [string]$Script = "tier2_worker.py", [string]$Tag = "tier2")
-$root = "E:\VIT VELLORE RESEARCH\PAPER 5 --FedAPS-CFO\FedAPS-CFO  Extension Paper 1"
-$py = "E:\VIT VELLORE RESEARCH\00_SHARED_ENVIRONMENTS\python_envs\semsafe_iomt_env\Scripts\python.exe"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path          # repository root
+$py = if ($env:LCF_PYTHON) { $env:LCF_PYTHON } else { (Get-Command python).Source }   # Python with the packages of 04_Code/requirements.txt
 $code = "$root\04_Code\revision"
 $logs = "$root\06_Experiments\revision\logs"
 New-Item -ItemType Directory -Force $logs | Out-Null

@@ -1,4 +1,4 @@
-# learning-curve-forecasts-nids v1.1.0 (draft release notes; not published)
+# learning-curve-forecasts-nids v1.1.0
 
 Code and results for the first revision of the manuscript "Learning-curve forecasts underestimate how much labelled
 source traffic intrusion detectors need for unseen attack variants".
